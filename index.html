@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>harpin AI - Sourcing Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard" id="app-root" style="display:none">
+        <!-- Header -->
+        <header class="header">
+            <h1>harpin AI - Sourcing Dashboard</h1>
+            <p class="subtitle">VP Product Management @ harpin.Ai - Powered by Perplexity & JakedIn</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Ideal Candidate Profile</h3>
+                        <ul class="candidate-bullets">
+                            <li>• 10–15 yrs; PMF→$10M+ ARR (enterprise AI/SaaS)</li>
+                            <li>• Built/led 20–50 person orgs (PM/Eng/Design)</li>
+                            <li>• AI/ML, LLM/agents; identity & data quality</li>
+                            <li>• Owns P&L + pricing; partners closely with Eng</li>
+                            <li>• Exec-level communicator; board/C-suite ready</li>
+                            <li>• $350–450k + equity; remote-first (~10% travel)</li>
+                        </ul>
+                        <div class="pdf-links">
+                            <a href="Refined-Ideal-Candidate-Archetype-Sourcing-Strat.pdf" target="_blank" class="pdf-link">
+                                [PDF] Refined Ideal Candidate Report
+                            </a>
+                            <a href="Ideal-Candidate-Archetype-Sourcing-Strategy_-VP.pdf" target="_blank" class="pdf-link">
+                                [PDF] Archetype & Sourcing Strategy Report
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <!-- Tab Navigation -->
+                <nav class="tab-nav">
+                    <button class="tab-button active" data-tab="jakedin">JakedIn</button>
+                    <button class="tab-button" data-tab="candidates">Candidates</button>
+                    <button class="tab-button" data-tab="pipeline">Pipeline</button>
+                    <button class="tab-button" data-tab="analytics">Analytics</button>
+                    <button class="tab-button" data-tab="saved-searches">Saved Searches</button>
+                    <button class="tab-button" data-tab="how-to-use">How to Use</button>
+                </nav>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- JakedIn Tab -->
+                    <div id="jakedin" class="tab-pane active">
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>JakedIn</h2>
+                                <form id="search-form" class="search-form">
+                                    <div class="form-group">
+                                        <label class="form-label">Target Site</label>
+                                        <select id="target-site" class="form-control">
+                                            <option value="linkedin.com">linkedin.com</option>
+                                            <option value="github.com">github.com</option>
+                                            <option value="gitlab.com">gitlab.com</option>
+                                            <option value="stackoverflow.com">stackoverflow.com</option>
+                                            <option value="wellfound.com">wellfound.com</option>
+                                            <option value="crunchbase.com">crunchbase.com</option>
+                                            <option value="kaggle.com">kaggle.com</option>
+                                            <option value="producthunt.com">producthunt.com</option>
+                                            <option value="medium.com">medium.com</option>
+                                            <option value="substack.com">substack.com</option>
+                                            <option value="arxiv.org">arxiv.org</option>
+                                            <option value="scholar.google.com">scholar.google.com</option>
+                                            <option value="x.com">x.com</option>
+                                            <option value="reddit.com">reddit.com</option>
+                                            <option value="notion.site">notion.site</option>
+                                            <option value="about.me">about.me</option>
+                                            <option value="dev.to">dev.to</option>
+                                            <option value="hashnode.com">hashnode.com</option>
+                                            <option value="read.cv">read.cv</option>
+                                            <option value="polywork.com">polywork.com</option>
+                                            <option value="speakerdeck.com">speakerdeck.com</option>
+                                            <option value="slideshare.net">slideshare.net</option>
+                                            <option value="youtube.com">youtube.com</option>
+                                            <option value="vimeo.com">vimeo.com</option>
+                                            <option value="dribbble.com">dribbble.com</option>
+                                            <option value="behance.net">behance.net</option>
+                                            <option value="personal_domain">personal_domain</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Role Context</label>
+                                        <input type="text" id="role-context" class="form-control" value="VP Product Management">
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Titles Include</label>
+                                            <input type="text" id="titles-include" class="form-control" value="VP Product, Chief Product Officer, Head of Product">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Titles Exclude</label>
+                                            <input type="text" id="titles-exclude" class="form-control" value="junior, intern, associate">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">AI Keywords</label>
+                                            <input type="text" id="ai-keywords" class="form-control" value="AI, ML, machine learning, LLM, agents">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Product/Metrics Keywords</label>
+                                            <input type="text" id="product-keywords" class="form-control" value="product management, P&L, pricing, enterprise">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Tech Stack Keywords</label>
+                                            <input type="text" id="tech-keywords" class="form-control" value="SaaS, enterprise software, data quality">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Domains</label>
+                                            <input type="text" id="domains" class="form-control" value="identity, data, AI/ML">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Locations</label>
+                                        <input type="text" id="locations" class="form-control" value="United States, remote">
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Date After</label>
+                                            <input type="date" id="date-after" class="form-control">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Date Before</label>
+                                            <input type="date" id="date-before" class="form-control">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Extra Must-Have Words</label>
+                                            <input type="text" id="extra-words" class="form-control" value="board ready, executive">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Exclude Words</label>
+                                            <input type="text" id="exclude-words" class="form-control" value="student, entry level">
+                                        </div>
+                                    </div>
+
+                                    <button type="button" id="generate-queries" class="btn btn--primary">Generate Queries</button>
+                                </form>
+
+                                <div id="query-output" class="query-output hidden">
+                                    <h3>Generated Queries</h3>
+                                    <div id="query-variants"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidates Tab -->
+                    <div id="candidates" class="tab-pane">
+                        <div class="card">
+                            <div class="card__body">
+                                <div class="flex justify-between items-center mb-8">
+                                    <h2>Candidates</h2>
+                                    <button class="btn btn--primary" onclick="openAddCandidateModal()">Add Candidate</button>
+                                </div>
+                                <div id="candidates-table"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Tab -->
+                    <div id="pipeline" class="tab-pane">
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>Pipeline</h2>
+                                <div id="pipeline-funnel"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div id="analytics" class="tab-pane">
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>Analytics</h2>
+                                <div id="analytics-content"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saved Searches Tab -->
+                    <div id="saved-searches" class="tab-pane">
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>Saved Searches</h2>
+                                <div id="saved-searches-table"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- How to Use Tab -->
+                    <div id="how-to-use" class="tab-pane">
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>How to Use</h2>
+                                <button id="download-readme" class="btn btn--primary mb-8">Download README.txt</button>
+                                
+                                <div class="readme-content">
+                                    <div class="warning-box">
+                                        <strong>⚠️ Important:</strong> Do NOT add quotation marks or operators – JakedIn handles it automatically.
+                                    </div>
+                                    
+                                    <div id="readme-sections"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Candidate Modal -->
+    <div id="add-candidate-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Candidate</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="candidate-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" id="candidate-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input type="text" id="candidate-title" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Company</label>
+                        <input type="text" id="candidate-company" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" id="candidate-location" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Skills</label>
+                        <input type="text" id="candidate-skills" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select id="candidate-status" class="form-control" required>
+                            <option value="Sourced">Sourced</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="Screening">Screening</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Hired">Hired</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Source</label>
+                        <select id="candidate-source" class="form-control" required>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="GitHub">GitHub</option>
+                            <option value="Referral">Referral</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Resume (PDF)</label>
+                        <input type="file" id="candidate-resume" class="form-control" accept=".pdf">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea id="candidate-notes" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Save Candidate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Save Search Modal -->
+    <div id="save-search-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Save Search</h3>
+                <button class="modal-close" onclick="closeSaveSearchModal()">&times;</button>
+            </div>
+            <form id="save-search-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Search Name</label>
+                        <input type="text" id="search-name" class="form-control" required placeholder="e.g., VP Product - AI/ML">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--secondary" onclick="closeSaveSearchModal()">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Save Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+    <!-- Simple auth panel -->
+    <div id="auth" class="card" style="max-width:480px;margin:32px auto;display:none">
+      <div class="card__body">
+        <h3>Sign in</h3>
+        <p class="subtitle">Use your email to get a magic link. After signing in, your data will sync.</p>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input id="email" class="form-control" placeholder="you@example.com" />
+        </div>
+        <button class="btn btn--primary" onclick="sendMagicLink()">Send magic link</button>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // TODO: replace with your project values
+      const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+      const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
+      window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    </script>
+    
+</body>
+</html>
